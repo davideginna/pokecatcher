@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon Ball Catcher 🎮</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Menu principale -->
+    <div id="main-menu" class="game-container">
+        <div class="header">
+            <h1>⚡ Pokemon Ball Catcher ⚡</h1>
+        </div>
+
+        <div class="menu-content">
+            <div class="player-name-section">
+                <label for="player-name">Il tuo nome: <span style="color: red;">*</span></label>
+                <input type="text" id="player-name" maxlength="20" placeholder="Ash Ketchum" required />
+                <p id="name-error" class="error-message" style="display: none;">⚠️ Inserisci il tuo nome per iniziare!</p>
+            </div>
+            <button id="start-btn" class="btn-primary">▶ Inizia Gioco</button>
+            <button id="rules-btn" class="btn-info">📖 Regole del Gioco</button>
+
+            <div class="instructions">
+                <p>🎯 Usa le <strong>frecce</strong> o il <strong>mouse</strong> per muovere Pikachu</p>
+                <div class="legend">
+                    <span class="ball-info"><img src="/assets/img/pokeball.svg" class="legend-icon"> Pokeball: 1pt</span>
+                    <span class="ball-info"><img src="/assets/img/megaball.svg" class="legend-icon"> Megaball: 2pt</span>
+                    <span class="ball-info"><img src="/assets/img/ultraball.svg" class="legend-icon"> Ultraball: 3pt</span>
+                    <span class="ball-info"><img src="/assets/img/masterball.svg" class="legend-icon"> Masterball: 5pt</span>
+                    <span class="ball-info danger"><img src="/assets/img/teamrocket.svg" class="legend-icon"> Team Rocket: -2pt</span>
+                </div>
+                <p class="warning">⚠️ Attento! 5 Team Rocket = GAME OVER!</p>
+            </div>
+
+            <div id="high-scores" class="high-scores">
+                <div class="high-scores-header">
+                    <h2>🏆 Best Scores</h2>
+                    <button id="clear-scores-btn" class="btn-clear" title="Cancella tutti i punteggi">🗑️ Cancella</button>
+                </div>
+                <div id="scores-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schermata di gioco -->
+    <div id="game-screen" class="game-container" style="display: none;">
+        <div class="header">
+            <h1>⚡ Pokemon Ball Catcher ⚡</h1>
+            <div class="score-board">
+                <div class="score">Score: <span id="score">0</span></div>
+                <div class="level">Livello: <span id="level">1</span></div>
+                <div class="rockets">Team Rocket: <span id="rocket-count">0</span>/5</div>
+                <div class="missed">Perse: <span id="missed-count">0</span>/20</div>
+            </div>
+        </div>
+
+        <div id="game-area">
+            <img id="player" src="/assets/img/pika.svg" alt="Pikachu">
+        </div>
+
+        <div class="game-footer">
+            <div class="legend-game">
+                <span class="ball-info-small"><img src="/assets/img/pokeball.svg" class="legend-icon-small"> 1pt</span>
+                <span class="ball-info-small"><img src="/assets/img/megaball.svg" class="legend-icon-small"> 2pt</span>
+                <span class="ball-info-small"><img src="/assets/img/ultraball.svg" class="legend-icon-small"> 3pt</span>
+                <span class="ball-info-small"><img src="/assets/img/masterball.svg" class="legend-icon-small"> 5pt</span>
+                <span class="ball-info-small danger"><img src="/assets/img/teamrocket.svg" class="legend-icon-small"> -2pt</span>
+            </div>
+            <div>
+                <button id="pause-btn" class="btn-secondary">⏸ Pausa <span class="keyboard-hint">(ESC)</span></button>
+                <button id="quit-btn" class="btn-secondary">❌ Esci <span class="keyboard-hint">(Q)</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal conferma uscita -->
+    <div id="quit-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>⚠️ Conferma uscita</h2>
+            <p>Vuoi davvero terminare la partita?</p>
+            <p class="modal-warning">Il punteggio verrà salvato.</p>
+            <div class="modal-buttons">
+                <button id="modal-cancel" class="btn-secondary">Annulla</button>
+                <button id="modal-confirm" class="btn-danger">Termina partita</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal regole -->
+    <div id="rules-modal" class="modal" style="display: none;">
+        <div class="modal-content modal-large">
+            <h2>📖 Regole del Gioco</h2>
+            <div class="rules-content">
+                <h3>🎯 Obiettivo</h3>
+                <p>Raccogli le Pokeball con Pikachu per ottenere più punti possibile!</p>
+
+                <h3>🎮 Controlli</h3>
+                <ul>
+                    <li><strong>Mouse</strong> o <strong>Frecce ⬅️➡️</strong>: Muovi Pikachu</li>
+                    <li><strong>ESC</strong>: Pausa/Riprendi</li>
+                    <li><strong>Q</strong>: Esci dalla partita</li>
+                </ul>
+
+                <h3>⚡ Punteggi</h3>
+                <ul>
+                    <li><img src="/assets/img/pokeball.svg" class="rules-icon"> <strong>Pokeball</strong>: +1 punto</li>
+                    <li><img src="/assets/img/megaball.svg" class="rules-icon"> <strong>Megaball</strong>: +2 punti</li>
+                    <li><img src="/assets/img/ultraball.svg" class="rules-icon"> <strong>Ultraball</strong>: +3 punti</li>
+                    <li><img src="/assets/img/masterball.svg" class="rules-icon"> <strong>Masterball</strong>: +5 punti</li>
+                    <li><img src="/assets/img/teamrocket.svg" class="rules-icon"> <strong>Team Rocket</strong>: -2 punti</li>
+                </ul>
+
+                <h3>💀 Condizioni di Game Over</h3>
+                <div class="game-over-rules">
+                    <div class="rule-danger">
+                        <strong>⚠️ 5 Team Rocket catturati</strong>
+                        <p>Se prendi Team Rocket 5 volte → <span class="highlight-red">GAME OVER!</span></p>
+                    </div>
+                    <div class="rule-danger">
+                        <strong>⚠️ 20 sfere non raccolte</strong>
+                        <p>Se perdi 20 sfere (escluso Team Rocket) → <span class="highlight-red">GAME OVER!</span></p>
+                    </div>
+                </div>
+
+                <h3>📈 Difficoltà</h3>
+                <p>Ogni 10 punti sali di livello! La difficoltà aumenta: le sfere cadono più velocemente e appaiono più spesso.</p>
+            </div>
+            <div class="modal-buttons">
+                <button id="rules-close-btn" class="btn-primary">Ho capito!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal conferma cancellazione punteggi -->
+    <div id="clear-scores-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>⚠️ Cancella Punteggi</h2>
+            <p>Sei sicuro di voler cancellare <strong>tutti i best scores?</strong></p>
+            <p class="modal-warning">Questa azione non può essere annullata!</p>
+            <div class="modal-buttons">
+                <button id="clear-cancel-btn" class="btn-secondary">Annulla</button>
+                <button id="clear-confirm-btn" class="btn-danger">Sì, cancella tutto</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="game.js"></script>
+</body>
+</html>
