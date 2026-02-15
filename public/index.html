@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pokemon Ball Catcher 🎮</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/img/pokeball.svg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Menu principale -->
     <div id="main-menu" class="game-container">
         <div class="header">
-            <h1>⚡ Pokemon Ball Catcher ⚡</h1>
+            <h1><img src="/assets/img/pokeball.svg" class="title-icon"> Pokemon Ball Catcher <img src="/assets/img/pokeball.svg" class="title-icon"></h1>
         </div>
 
         <div class="menu-content">
@@ -47,7 +48,7 @@
     <!-- Schermata di gioco -->
     <div id="game-screen" class="game-container" style="display: none;">
         <div class="header">
-            <h1>⚡ Pokemon Ball Catcher ⚡</h1>
+            <h1><img src="/assets/img/pokeball.svg" class="title-icon"> Pokemon Ball Catcher <img src="/assets/img/pokeball.svg" class="title-icon"></h1>
             <div class="score-board">
                 <div class="score">Score: <span id="score">0</span></div>
                 <div class="level">Livello: <span id="level">1</span></div>
@@ -91,6 +92,7 @@
     <!-- Modal regole -->
     <div id="rules-modal" class="modal" style="display: none;">
         <div class="modal-content modal-large">
+            <button class="modal-close" id="rules-close-x">&times;</button>
             <h2>📖 Regole del Gioco</h2>
             <div class="rules-content">
                 <h3>🎯 Obiettivo</h3>
@@ -103,14 +105,14 @@
                     <li><strong>Q</strong>: Esci dalla partita</li>
                 </ul>
 
-                <h3>⚡ Punteggi</h3>
-                <ul>
-                    <li><img src="/assets/img/pokeball.svg" class="rules-icon"> <strong>Pokeball</strong>: +1 punto</li>
-                    <li><img src="/assets/img/megaball.svg" class="rules-icon"> <strong>Megaball</strong>: +2 punti</li>
-                    <li><img src="/assets/img/ultraball.svg" class="rules-icon"> <strong>Ultraball</strong>: +3 punti</li>
-                    <li><img src="/assets/img/masterball.svg" class="rules-icon"> <strong>Masterball</strong>: +5 punti</li>
-                    <li><img src="/assets/img/teamrocket.svg" class="rules-icon"> <strong>Team Rocket</strong>: -2 punti</li>
-                </ul>
+                <h3><img src="/assets/img/pokeball.svg" class="rules-icon-inline"> Punteggi</h3>
+                <div class="scores-grid">
+                    <div class="score-item"><img src="/assets/img/pokeball.svg" class="rules-icon"> <strong>Pokeball:</strong> +1</div>
+                    <div class="score-item"><img src="/assets/img/megaball.svg" class="rules-icon"> <strong>Megaball:</strong> +2</div>
+                    <div class="score-item"><img src="/assets/img/ultraball.svg" class="rules-icon"> <strong>Ultraball:</strong> +3</div>
+                    <div class="score-item"><img src="/assets/img/masterball.svg" class="rules-icon"> <strong>Masterball:</strong> +5</div>
+                    <div class="score-item danger"><img src="/assets/img/teamrocket.svg" class="rules-icon"> <strong>Team Rocket:</strong> -2</div>
+                </div>
 
                 <h3>💀 Condizioni di Game Over</h3>
                 <div class="game-over-rules">

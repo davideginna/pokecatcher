@@ -66,6 +66,12 @@ elements.rulesCloseBtn.addEventListener('click', () => {
     hideRulesModal();
 });
 
+// Rules close X button
+const rulesCloseX = document.getElementById('rules-close-x');
+rulesCloseX.addEventListener('click', () => {
+    hideRulesModal();
+});
+
 elements.clearScoresBtn.addEventListener('click', () => {
     const scores = getHighScores();
     if (scores.length === 0) return;
